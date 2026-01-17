@@ -1,0 +1,17 @@
+h1 {
+    text-align: center;
+    text-decoration: underline;
+}
+
+.container {
+    border: 2px solid black;
+    border-radius: 17px;
+    padding: 30px;
+    margin-top: 20px;
+    background-color: #816b6b;
+}
+
+td,
+tr {
+    text-align: center;
+}

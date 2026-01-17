@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>SHOW STUDENT</title>
+{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'Student_App/css/style.css' %}">
+{% endblock %}
+
+{% block content %}
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>STU ID</th>
+            <th>FIRST NAME</th>
+            <th>LAST NAME</th>
+            <th>MOBILE</th>
+            <th>GENDER</th>
+            <th>CITY</th>
+            <th>ADDRESS</th>
+            <th>FAV_SUBJECT</th>
+            <th>EMAIL ID</th>
+            <th>PASSWORD</th>
+            <th>ELIGIBILE</th>
+            <th>ACTIONS</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for record in records %}
+        <tr>
+            <td>{{record.stu_id}}</td>
+            <td>{{record.first_name}}</td>
+            <td>{{record.last_name}}</td>
+            <td>{{record.mobile}}</td>
+            <td>{{record.gender}}</td>
+            <td>{{record.city}}</td>
+            <td>{{record.address}}</td>
+            <td>{{record.fav_subject}}</td>
+            <td>{{record.email}}</td>
+            <td>{{record.password}}</td>
+            <td>{{record.eligible}}</td>
+            <td>
+                <a href="{% url 'Update_Student' record.stu_id %}"><button type="button"
+                        class="btn btn-outline-dark btn-large me-2">UPDATE</button></a>
+                <a href="{% url 'Delete_Student' record.stu_id %}"><button type="button"
+                        class="btn btn-outline-dark btn-large me-2">DELETE</button></a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

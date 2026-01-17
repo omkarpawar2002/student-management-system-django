@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>SignUp / Register</title>
+{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'Student_App/css/style.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>SIGN UP / REGISTER</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{form | crispy}}
+        <button type="submit" class="btn btn-outline-dark col-5">SIGN UP</button>
+        <a href="{% url 'Sign_In' %}"><button type="button" class="btn btn-outline-dark col-5 float-end">SIGN
+                IN</button></a>
+    </form>
+</div>
+{% endblock %}

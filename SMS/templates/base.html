@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% block title %}
+    <title>Document</title>
+    {% endblock %}
+
+    {% block head %}
+    {% endblock %}
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body style="background-color: #ab8f8f;">
+
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">STUDENT MANAGEMENT SYSTEM</a>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'Add_Student' %}">CREATE</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'Show_Student' %}">DISPLAY</a>
+                    </li>
+                </ul>
+                <form class="d-flex" role="search">
+                    <!-- <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" /> -->
+                    {% if user.is_authenticated %}
+                    <span>{{user.username}}</span>
+                    <a href="{% url 'Sign_Out' %}"><button class="btn btn-outline-dark me-2" type="button">SIGN
+                            OUT</button></a>
+                    {% else %}
+                    <a href="{% url 'Sign_Up' %}"><button class="btn btn-outline-dark me-2" type="button">SIGN
+                            UP</button></a>
+                    <a href="{% url 'Sign_In' %}"><button class="btn btn-outline-dark me-2" type="button">SIGN
+                            IN</button></a>
+                    {% endif %}
+
+                </form>
+            </div>
+        </div>
+    </nav>
+
+
+    {% block content %}
+    {% endblock %}
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

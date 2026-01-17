@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>SignIn / LogIn</title>
+{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'Student_App/css/style.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>SIGN IN / LOG IN</h1>
+    <form method="post">
+        {% csrf_token %}
+        <div>
+            <label for="username">USERNAME</label>
+            <input type="text" name="username" id="username" placeholder="Enter Your UserName" class="form-control">
+        </div>
+        <br>
+        <div>
+            <label for="password">PASSWORD</label>
+            <input type="password" name="password" id="password" placeholder="********" class="form-control">
+        </div>
+        <br>
+        <div>
+            <button type="submit" class="btn btn-outline-dark col-5">SIGN IN</button>
+            <a href="{% url 'Sign_Up' %}"><button type="button" class="btn btn-outline-dark col-5 float-end">SIGN
+                    UP</button></a>
+        </div>
+    </form>
+</div>
+{% endblock %}
